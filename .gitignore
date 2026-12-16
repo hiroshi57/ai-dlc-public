@@ -1,0 +1,11 @@
+# Claude Code セッション状態（追跡しない）
+.claude/sessions/
+.claude/state/
+# 実行足場
+.superpowers/
+# 一般
+**/node_modules/
+**/__pycache__/
+**/.env
+**/.env.*
+**/*.log
