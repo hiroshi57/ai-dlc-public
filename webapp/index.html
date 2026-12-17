@@ -340,9 +340,9 @@
           <span class="tie">→ /aidlc-construction</span></div>
         <div style="padding:0;">
           <div class="block-head" style="border-top:0.75px solid rgba(207,224,255,0.25); border-bottom:0;">
-            <span class="tie">role: ソフトウェアエンジニア</span>
+            <span class="tie">role: ソフトウェアアーキテクト兼エンジニア</span>
             <button class="copybtn" type="button" onclick="copyText('p-constr',this)">コピー</button></div>
-          <pre class="code" id="p-constr">あなたは熟練のソフトウェアエンジニアです。component_model.md に手順をチェックボックスで書き、
+          <pre class="code" id="p-constr">あなたは熟練のソフトウェアアーキテクト兼エンジニアです。component_model.md に手順をチェックボックスで書き、
 私の確認が要るステップには確認メモを添えてください。重要な決定は独断で行わないでください。
 計画の承認後、1 ステップずつ実行し、完了ごとにチェックを更新してください。
 
@@ -376,6 +376,29 @@
 ├─ story-artifacts/  <span style="color:var(--dim)"># User Stories・Unit 定義</span>
 ├─ design-artifacts/ <span style="color:var(--dim)"># ドメイン設計・論理設計・ADR</span>
 └─ prompts.md        <span style="color:var(--dim)"># 実行プロンプト履歴</span></div>
+    </section>
+
+    <!-- 7. 導入の段階と展望 -->
+    <section class="sec">
+      <div class="sec-head"><span class="phno">SECTION 07</span><h2>導入の段階 と 展望</h2></div>
+      <p class="sec-note">AI の活用度は段階的に上がる。AI-DLC は「AI 駆動」に位置する ―― 本ツールキットの現在地。</p>
+      <div class="phases">
+        <div class="phase">
+          <div class="pcol"><span class="pno">LV-1</span><div class="pname">AI 支援</div><div class="pritual">AI-ASSISTED</div></div>
+          <div class="pbody"><dl class="io"><dt>特徴</dt><dd>補完・ドキュメント・テストなど特定タスクを AI が強化。人間が知的作業の大半を担う。</dd></dl></div>
+        </div>
+        <div class="phase">
+          <div class="pcol"><span class="pno">LV-2</span><div class="pname">AI 駆動（AI-DLC）</div><div class="pritual">AI-DRIVEN — 現在地</div></div>
+          <div class="pbody"><dl class="io">
+            <dt>特徴</dt><dd>AI が計画・質問・実装を主導し、人間は承認・監督に集中する。</dd>
+            <dt>到達点</dt><dd>本ツールキットは Inception＋Construction を実装、Operation は設計スタブ。</dd></dl></div>
+        </div>
+        <div class="phase">
+          <div class="pcol"><span class="pno">LV-3</span><div class="pname">自律度の拡大</div><div class="pritual">OUTLOOK</div></div>
+          <div class="pbody"><dl class="io"><dt>展望</dt><dd>Operation のコマンド化、<code style="font-family:var(--mono)">/aidlc-status</code> の高度化、実案件での Bolt 運用。承認ゲートは保ったまま自律範囲を広げる。</dd></dl></div>
+        </div>
+      </div>
+      <p class="sec-note" style="margin-top:var(--s4)"><b style="color:var(--ink)">示唆</b> ―― 速度は「承認ゲートを外すこと」ではなく「反復（Bolt）を短くすること」で得る。読み・調査は並行してよいが、判断は人間に集約し分散させない。</p>
     </section>
 
     <footer>
