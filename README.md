@@ -4,6 +4,8 @@ AWS の **AI-DLC（AI-Driven Development Life Cycle）** を Claude Code で実�
 AI が計画・質問・実装し、**人間が承認・監督する**反転したメンタルモデルで、意図（Intent）からコードまでを短い反復（Bolt）で進める。
 
 > 方法論の出典: AWS「AI-Driven Development Life Cycle」(Raja SP)。設計の詳細は `docs/specs/` を参照。
+>
+> 使い方（HTML）: `webapp/usage.html`（使い方ガイド）／ `webapp/index.html`（方法論シート）。
 
 ## 何ができるか
 - Intent → **Unit**（独立した作業単位）→ **Bolt**（最小反復）の階層で開発を進める。

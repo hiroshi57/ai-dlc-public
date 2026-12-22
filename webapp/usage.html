@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-DLC ツールキット — 使い方ガイド</title>
+<style>
+  :root{
+    --bg:#0d2a54; --bg2:#0a2246; --line:#cfe0ff; --ink:#eaf2ff; --dim:#8fb0e6;
+    --grid:rgba(207,224,255,0.10); --stamp:#ff6a4d;
+    --sans:system-ui,"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+    --mono:ui-monospace,"Cascadia Code","Consolas",monospace;
+    --s1:4px; --s2:8px; --s3:12px; --s4:20px; --s5:32px; --s6:56px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    background-color:var(--bg);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px;
+    color:var(--ink); font-family:var(--sans); line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--ink);}
+  .sheet{max-width:1080px; margin:0 auto; padding:var(--s4);}
+  .frame{border:1.5px solid var(--line); position:relative; padding:var(--s5) var(--s4) var(--s4);
+    background:linear-gradient(180deg,rgba(10,34,70,0.35),rgba(13,42,84,0));}
+  .frame::before{content:""; position:absolute; inset:6px; border:0.75px solid rgba(207,224,255,0.35); pointer-events:none;}
+  .sheet-tab{position:absolute; top:-1px; left:var(--s4); transform:translateY(-50%);
+    background:var(--bg); padding:0 var(--s2); font-family:var(--mono); font-size:12px;
+    letter-spacing:.18em; color:var(--dim); border:0.75px solid rgba(207,224,255,0.4);}
+  .mono-note{font-family:var(--mono); font-size:12px; color:var(--dim); letter-spacing:.12em; margin-top:var(--s2);}
+  .wordmark{font-family:var(--mono); font-weight:700; letter-spacing:.06em; line-height:1.05;
+    font-size:clamp(28px,5.5vw,52px); margin:var(--s2) 0 0;}
+  .wordmark .slash{color:var(--stamp);}
+  .lede{color:var(--dim); font-size:clamp(14px,1.6vw,17px); max-width:64ch; margin:var(--s3) 0 0;}
+  .navline{margin-top:var(--s3); font-family:var(--mono); font-size:12px; color:var(--dim);}
+  .navline a{color:var(--ink); text-decoration:none; border-bottom:0.75px solid rgba(207,224,255,0.5);}
+
+  .sec{margin-top:var(--s6);}
+  .sec-head{display:flex; align-items:baseline; gap:var(--s3); border-bottom:0.75px solid rgba(207,224,255,0.4); padding-bottom:var(--s2); flex-wrap:wrap;}
+  .sec-head .phno{font-family:var(--mono); color:var(--dim); font-size:12px; letter-spacing:.16em;}
+  .sec-head h2{margin:0; font-size:clamp(19px,2.4vw,26px); letter-spacing:.02em;}
+  .sec-note{color:var(--dim); font-size:14px; margin:var(--s3) 0 0;}
+
+  /* ステップ */
+  .steps{margin-top:var(--s4); display:grid; gap:0;}
+  .step{display:grid; grid-template-columns:150px 1fr; border-top:0.75px solid rgba(207,224,255,0.4);}
+  .steps .step:last-child{border-bottom:0.75px solid rgba(207,224,255,0.4);}
+  .step .scol{padding:var(--s4) var(--s3); border-right:0.75px solid rgba(207,224,255,0.4);}
+  .step .sno{font-family:var(--mono); color:var(--dim); font-size:11px; letter-spacing:.14em;}
+  .step .scmd{font-family:var(--mono); font-size:14px; margin-top:var(--s2); color:var(--ink); word-break:break-word;}
+  .step .sbody{padding:var(--s4);}
+  .io{display:grid; grid-template-columns:auto 1fr; gap:var(--s2) var(--s3); font-size:14px;}
+  .io dt{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.1em; padding-top:3px; white-space:nowrap;}
+  .io dd{margin:0; color:var(--ink);}
+  .io dd .stamp{color:var(--stamp); font-family:var(--mono); font-size:12px;}
+
+  /* コマンド/コードのコピー行 */
+  .cmdrow{display:flex; align-items:center; gap:var(--s3); margin-top:var(--s3); flex-wrap:wrap;}
+  .cmdrow code{font-family:var(--mono); font-size:14px; color:var(--ink);
+    border:0.75px solid rgba(207,224,255,0.4); padding:4px 10px;}
+  .copybtn{font-family:var(--mono); font-size:11px; color:var(--ink); background:transparent;
+    border:0.75px solid var(--line); padding:4px 10px; cursor:pointer; letter-spacing:.06em;}
+  .copybtn:hover{background:rgba(207,224,255,0.12);}
+  .copybtn.ok{color:var(--stamp); border-color:var(--stamp);}
+
+  .block{margin-top:var(--s4); border:0.75px solid rgba(207,224,255,0.4);}
+  .block-head{display:flex; justify-content:space-between; align-items:center; gap:var(--s3);
+    padding:var(--s2) var(--s3); border-bottom:0.75px solid rgba(207,224,255,0.4); background:rgba(10,34,70,0.4);}
+  .block-head .t{font-family:var(--mono); font-size:12px; letter-spacing:.08em;}
+  pre.code{margin:0; padding:var(--s3); font-family:var(--mono); font-size:12.5px; line-height:1.6;
+    color:var(--ink); white-space:pre-wrap; word-break:break-word;}
+
+  .tree{margin-top:var(--s4); font-family:var(--mono); font-size:12.5px; color:var(--dim);
+    white-space:pre; overflow-x:auto; border-left:0.75px solid rgba(207,224,255,0.3); padding-left:var(--s3);}
+  .tree b{color:var(--ink);}
+
+  table.t{width:100%; border-collapse:collapse; font-size:14px; margin-top:var(--s4);}
+  table.t th,table.t td{border-bottom:0.75px solid rgba(207,224,255,0.25); text-align:left; padding:var(--s2) var(--s3); vertical-align:top;}
+  table.t th{font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.1em; font-weight:400;}
+  table.t td .n{font-family:var(--mono); color:var(--ink);}
+
+  .callout{margin-top:var(--s4); border:0.75px solid var(--stamp); padding:var(--s3) var(--s4);}
+  .callout .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--stamp);}
+  .callout p{margin:var(--s1) 0 0; font-size:14px; color:var(--ink);}
+
+  ul.plain{margin:var(--s3) 0 0; padding-left:1.1em; font-size:14px;}
+  ul.plain li{margin:var(--s1) 0; color:var(--ink);}
+  ul.plain li .dim{color:var(--dim);}
+
+  footer{margin-top:var(--s5); padding-top:var(--s3); border-top:0.75px solid rgba(207,224,255,0.3);
+    font-family:var(--mono); font-size:11px; color:var(--dim); letter-spacing:.06em; display:flex; justify-content:space-between; flex-wrap:wrap; gap:var(--s2);}
+
+  @media (max-width:720px){
+    .step{grid-template-columns:1fr;}
+    .step .scol{border-right:0; border-bottom:0.75px solid rgba(207,224,255,0.3);}
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <section class="frame">
+    <span class="sheet-tab">SHEET 02 — HOW TO USE</span>
+
+    <p class="mono-note">AI-DLC TOOLKIT · USAGE GUIDE</p>
+    <h1 class="wordmark">使い方ガイド</h1>
+    <p class="lede">AI-DLC ツールキットは、<b style="color:var(--ink)">意図（Intent）からコード・運用設計まで</b>を
+      「AI が計画・実装、人間が承認」で回す Claude Code 用のコマンド集です。
+      このページは導入から一周までの手順をまとめます。方法論そのものの解説は
+      <a href="index.html">方法論シート（index.html）</a>へ。</p>
+    <p class="navline">目次: <a href="#setup">① 導入</a> · <a href="#flow">② ワークフロー</a> ·
+      <a href="#docs">③ 成果物の置き場</a> · <a href="#profile">④ クラウド切替</a> ·
+      <a href="#example">⑤ 実例</a> · <a href="#rules">⑥ 境界と注意</a></p>
+
+    <!-- 1. 導入 -->
+    <section class="sec" id="setup">
+      <div class="sec-head"><span class="phno">SECTION 01</span><h2>導入（セットアップ）</h2></div>
+      <p class="sec-note">前提: Claude Code（デスクトップ / CLI / IDE のいずれか）。追加インストールは不要です。</p>
+      <ul class="plain">
+        <li><b>取得</b> <span class="dim">— リポジトリを clone、または <code style="font-family:var(--mono)">ai-dlc/</code> フォルダを用意する。</span></li>
+        <li><b>開く</b> <span class="dim">— <code style="font-family:var(--mono)">ai-dlc/</code> を<b>ルートにして</b> Claude Code を開く。<code style="font-family:var(--mono)">/aidlc-*</code> コマンドが <code style="font-family:var(--mono)">.claude/commands/</code> から発見される。</span></li>
+        <li><b>他案件で使う</b> <span class="dim">— <code style="font-family:var(--mono)">.claude/commands/aidlc-*.md</code> と <code style="font-family:var(--mono)">aidlc-steering/</code>・<code style="font-family:var(--mono)">templates/</code> を対象プロジェクトにコピーする。</span></li>
+      </ul>
+      <div class="block">
+        <div class="block-head"><span class="t">取得（例）</span>
+          <button class="copybtn" type="button" onclick="copyText('c-clone',this)">コピー</button></div>
+        <pre class="code" id="c-clone">git clone https://github.com/hiroshi57/ai-dlc.git
+cd ai-dlc
+# この ai-dlc/ をルートに Claude Code を開く</pre>
+      </div>
+    </section>
+
+    <!-- 2. ワークフロー -->
+    <section class="sec" id="flow">
+      <div class="sec-head"><span class="phno">SECTION 02</span><h2>ワークフロー（一周）</h2></div>
+      <p class="sec-note">各コマンドは必ず <b style="color:var(--ink)">計画 → あなたの承認 → 1 ステップずつ実行</b> の順。承認するまで実装は進みません。</p>
+      <div class="steps">
+
+        <div class="step">
+          <div class="scol"><span class="sno">STEP 0 · SETUP</span>
+            <div class="scmd">/aidlc-init</div>
+            <div class="cmdrow"><button class="copybtn" type="button" onclick="copyText('x-init',this)">コピー</button><span id="x-init" hidden>/aidlc-init</span></div></div>
+          <div class="sbody"><dl class="io">
+            <dt>やること</dt><dd>足場を作り、steering（product / tech / structure）を対話で記入、cloud profile（agnostic / aws）を選ぶ。</dd>
+            <dt>生成物</dt><dd><span class="n">aidlc-steering/</span> の記入、<span class="n">aidlc-docs/</span> 足場</dd>
+          </dl></div>
+        </div>
+
+        <div class="step">
+          <div class="scol"><span class="sno">STEP 1 · INCEPTION</span>
+            <div class="scmd">/aidlc-inception &lt;意図&gt;</div>
+            <div class="cmdrow"><button class="copybtn" type="button" onclick="copyText('x-incep',this)">コピー</button><span id="x-incep" hidden>/aidlc-inception </span></div></div>
+          <div class="sbody"><dl class="io">
+            <dt>やること</dt><dd>意図を明確化質問 → User Stories・NFR・リスク → 独立した <b>Unit</b> に分解 → 推奨 Bolts。</dd>
+            <dt>生成物</dt><dd><span class="n">story-artifacts/</span>（Stories・Unit）、<span class="n">requirements/</span>（NFR・リスク）</dd>
+            <dt>例</dt><dd><code style="font-family:var(--mono)">/aidlc-inception 社内向けの URL 短縮サービスを作る</code></dd>
+          </dl></div>
+        </div>
+
+        <div class="step">
+          <div class="scol"><span class="sno">STEP 2 · CONSTRUCTION</span>
+            <div class="scmd">/aidlc-construction &lt;Unit&gt;</div>
+            <div class="cmdrow"><button class="copybtn" type="button" onclick="copyText('x-constr',this)">コピー</button><span id="x-constr" hidden>/aidlc-construction </span></div></div>
+          <div class="sbody"><dl class="io">
+            <dt>やること</dt><dd>ドメイン設計（DDD）→ 論理設計＋ADR → コード＋単体テスト → テスト実行・修正提案。</dd>
+            <dt>生成物</dt><dd><span class="n">design-artifacts/</span>（設計・ADR）、<span class="n">src/</span>・<span class="n">tests/</span></dd>
+            <dt>委譲</dt><dd>設計確定後の重い実装は <span class="n">codex-handoff</span> で Codex に渡せる。</dd>
+          </dl></div>
+        </div>
+
+        <div class="step">
+          <div class="scol"><span class="sno">STEP 3 · OPERATION</span>
+            <div class="scmd">/aidlc-operation</div>
+            <div class="cmdrow"><button class="copybtn" type="button" onclick="copyText('x-op',this)">コピー</button><span id="x-op" hidden>/aidlc-operation</span></div></div>
+          <div class="sbody"><dl class="io">
+            <dt>やること</dt><dd>Deployment Units・IaC・テスト・観測性/監視・ロールアウト Runbook を<b>生成</b>。</dd>
+            <dt>生成物</dt><dd><span class="n">operations/</span>（Runbook・監視）、<span class="n">infra/</span>（IaC）</dd>
+            <dt>境界</dt><dd><span class="stamp">apply・本番デプロイは人間が実行（AI は生成のみ）。</span></dd>
+          </dl></div>
+        </div>
+
+        <div class="step">
+          <div class="scol"><span class="sno">ANYTIME · STATUS</span>
+            <div class="scmd">/aidlc-status</div>
+            <div class="cmdrow"><button class="copybtn" type="button" onclick="copyText('x-st',this)">コピー</button><span id="x-st" hidden>/aidlc-status</span></div></div>
+          <div class="sbody"><dl class="io">
+            <dt>やること</dt><dd>現在のフェーズ・Unit/Bolt の進捗・承認待ちの計画を要約（読み取りのみ）。</dd>
+          </dl></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. 成果物 -->
+    <section class="sec" id="docs">
+      <div class="sec-head"><span class="phno">SECTION 03</span><h2>成果物の置き場（永続コンテキスト）</h2></div>
+      <p class="sec-note">全成果物は <code style="font-family:var(--mono)">aidlc-docs/</code> に残り、フェーズ・セッションをまたいで引き継がれます。</p>
+      <div class="tree"><b>aidlc-docs/</b>
+├─ plans/            <span style="color:var(--dim)"># 計画 md（チェックボックス・承認前含む）</span>
+├─ requirements/     <span style="color:var(--dim)"># 要件・NFR・リスク・PRFAQ</span>
+├─ story-artifacts/  <span style="color:var(--dim)"># User Stories・Unit 定義</span>
+├─ design-artifacts/ <span style="color:var(--dim)"># ドメイン設計・論理設計・ADR</span>
+├─ operations/       <span style="color:var(--dim)"># Deployment Units・監視・Runbook</span>
+└─ prompts.md        <span style="color:var(--dim)"># 実行プロンプト履歴</span></div>
+    </section>
+
+    <!-- 4. クラウド切替 -->
+    <section class="sec" id="profile">
+      <div class="sec-head"><span class="phno">SECTION 04</span><h2>クラウドの切り替え</h2></div>
+      <p class="sec-note"><code style="font-family:var(--mono)">aidlc-steering/tech.md</code> の profile を選ぶだけ。ドメイン設計は常にインフラ非依存に保たれ、具体のサービス選択だけが変わります。</p>
+      <table class="t">
+        <thead><tr><th>profile</th><th>何が変わるか</th></tr></thead>
+        <tbody>
+          <tr><td><span class="n">agnostic</span>（既定）</td><td>抽象パターンで設計。ストアはポート越しに差し替え可能。移植性を優先。</td></tr>
+          <tr><td><span class="n">aws</span></td><td>論理設計・Operation が AWS に写像（例: API Gateway → Lambda → DynamoDB、IaC は CDK/Terraform）。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 5. 実例 -->
+    <section class="sec" id="example">
+      <div class="sec-head"><span class="phno">SECTION 05</span><h2>実例（一周サンプル）</h2></div>
+      <p class="sec-note">Intent「社内 URL 短縮サービス」を一周させた生成物一式が
+        <a href="https://github.com/hiroshi57/ai-dlc/tree/main/examples/url-shortener">examples/url-shortener</a> にあります
+        （ドメイン→API→運用設計、agnostic と aws 両プロファイル）。</p>
+      <div class="block">
+        <div class="block-head"><span class="t">コードとテストを動かす</span>
+          <button class="copybtn" type="button" onclick="copyText('c-run',this)">コピー</button></div>
+        <pre class="code" id="c-run">cd examples/url-shortener
+python tests/test_shortlink.py      # ドメイン 5/5
+python tests/test_api.py            # API 4/4
+python -m pytest -q tests/          # 全体 9/9</pre>
+      </div>
+    </section>
+
+    <!-- 6. 境界と注意 -->
+    <section class="sec" id="rules">
+      <div class="sec-head"><span class="phno">SECTION 06</span><h2>境界と注意</h2></div>
+      <div class="callout">
+        <span class="lbl">HUMAN-ONLY</span>
+        <p>本番デプロイ・IaC の apply・セキュリティ設定変更は <b>AI が実行せず、人間</b>が Runbook に沿って行います。</p>
+      </div>
+      <ul class="plain">
+        <li><b>承認ゲートを飛ばさない</b> <span class="dim">— AI が計画を出したら内容を確認してから承認する。</span></li>
+        <li><b>秘密情報を steering に書かない</b> <span class="dim">— 鍵・認証情報・個人情報は置かない（値は別管理）。</span></li>
+        <li><b>生成物は検証する</b> <span class="dim">— テストを実行し、設計と実装の一致を確認する。</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>AI-DLC TOOLKIT · USAGE GUIDE</span>
+      <span>repo: github.com/hiroshi57/ai-dlc ／ 方法論: index.html</span>
+    </footer>
+  </section>
+</main>
+
+<script>
+  function copyText(id, btn){
+    var el=document.getElementById(id); if(!el) return;
+    var text=el.innerText || el.textContent;
+    if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+    function flash(ok){
+      btn.textContent= ok ? 'コピーしました' : 'コピー不可';
+      btn.classList.add('ok');
+      setTimeout(function(){ btn.textContent=btn.getAttribute('data-label'); btn.classList.remove('ok'); },1400);
+    }
+    function fallback(){
+      try{
+        var ta=document.createElement('textarea'); ta.value=text;
+        ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var ok=document.execCommand('copy'); document.body.removeChild(ta); flash(ok);
+      }catch(e){ flash(false); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ flash(true); }, fallback);
+    } else { fallback(); }
+  }
+</script>
+</body>
+</html>
