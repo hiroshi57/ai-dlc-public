@@ -10,3 +10,4 @@
 **/.env.*
 **/*.log
 .claude/memory/
+.pytest_cache/
