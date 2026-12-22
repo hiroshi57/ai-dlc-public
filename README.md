@@ -17,7 +17,7 @@ ai-dlc/
   .claude/commands/     # /aidlc-* スラッシュコマンド
   aidlc-steering/       # 常駐ルール（00-method）・product/tech/structure・cloud-profiles
   templates/            # 成果物テンプレ（user-story / nfr / unit / domain-design ...）
-  aidlc-docs/           # 永続コンテキスト（plans / requirements / story-artifacts / design-artifacts / prompts.md）
+  aidlc-docs/           # 永続コンテキスト（plans / requirements / story-artifacts / design-artifacts / operations / prompts.md）
   webapp/index.html     # 解説＋ランチャー（単一HTML）
   docs/                 # 設計ドキュメント・実装プラン
 ```
@@ -27,7 +27,7 @@ ai-dlc/
 2. `/aidlc-init` — 足場を作り、steering（product/tech/structure）を記入、cloud profile を選択。
 3. `/aidlc-inception <達成したい意図>` — Mob Elaboration。要件・User Stories・Unit を作る。**計画の承認を求められたら確認して承認する。**
 4. `/aidlc-construction <Unit 名>` — ドメイン設計 → 論理設計＋ADR → コード＋テスト。
-5. `/aidlc-operation` — デプロイ・監視の**設計**（本番デプロイはしない設計スタブ）。
+5. `/aidlc-operation` — Deployment Units・IaC・テスト・監視・ロールアウト Runbook を生成（**本番デプロイ・apply は人間が実行**）。
 6. `/aidlc-status` — 進捗と次の一手を確認（読み取りのみ）。
 
 ## 核となる規律
@@ -42,5 +42,5 @@ ai-dlc/
 `/aidlc-*` は `.claude/commands/` に置いたセッションで発見される。別のリポジトリでも使う場合は、`.claude/commands/aidlc-*.md` と `aidlc-steering/`・`templates/` をそのプロジェクトにコピーする（または共有設定に配置する）。
 
 ## 注意
-- `/aidlc-operation` は設計スタブで、**本番デプロイ・セキュリティ設定変更は行わない**。
+- `/aidlc-operation` は運用成果物を生成するが、**本番デプロイ・IaC の apply・セキュリティ設定変更は AI が行わず、人間が実行する**。
 - 重い実装は設計確定後に `codex-handoff` で Codex へ引き継いでよい。

@@ -59,8 +59,8 @@ Intent を詳細な要件・ストーリー・Unit に変換する。
 - クラウドの具体化は選択中の **cloud profile**（`cloud-profiles/`）に従う。
 
 ### Operation（運用）
-蓄積したコンテキストで Deployment Units・IaC・デプロイ・監視をチーム監督下で扱う。
-- 本ツールキットでは**設計・手順の記述まで**（実動コマンドは後続）。**本番デプロイは行わない**。
+蓄積したコンテキストで Deployment Units・IaC・テスト・監視・ロールアウトを `/aidlc-operation` で生成する。
+- AI は成果物（コード・設定・手順）を**生成・設計**する。**本番デプロイと IaC の apply は人間が Runbook に沿って実行**する（AI は実行しない）。
 
 ## 5. 永続コンテキスト（aidlc-docs/）
 

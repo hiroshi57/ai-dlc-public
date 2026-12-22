@@ -8,6 +8,7 @@ AI-DLC の全成果物をここに保存し、フェーズ・セッションを�
 | `requirements/` | 要件・NFR・リスク・変更ドキュメント | `/aidlc-inception` |
 | `story-artifacts/` | User Stories・Unit 定義 | `/aidlc-inception` |
 | `design-artifacts/` | ドメイン設計・論理設計・ADR | `/aidlc-construction` |
+| `operations/` | Deployment Units・IaC 記録・監視設計・ロールアウト Runbook | `/aidlc-operation` |
 | `prompts.md` | 実行したプロンプトの履歴（追記） | すべて |
 
 ## 規律

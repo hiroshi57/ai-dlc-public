@@ -247,12 +247,12 @@
           </div>
         </div>
         <div class="phase stub">
-          <div class="pcol"><span class="pno">PH-3</span><div class="pname">Operation</div><div class="pritual">本ツールキットでは設計スタブ</div></div>
+          <div class="pcol"><span class="pno">PH-3</span><div class="pname">Operation</div><div class="pritual">RITUAL: MOB OPERATION</div></div>
           <div class="pbody">
             <dl class="io">
               <dt>入力</dt><dd>テスト済みの実装</dd>
-              <dt>活動</dt><dd>Deployment Units・IaC・観測性/監視の<b>設計と手順</b>を記述</dd>
-              <dt>出力</dt><dd class="out">運用設計 <span class="ban">／ 本番デプロイは行わない</span></dd>
+              <dt>活動</dt><dd>Deployment Units・IaC・テスト・観測性/監視・ロールアウト Runbook を<b>生成</b>（/aidlc-operation）</dd>
+              <dt>出力</dt><dd class="out">運用成果物 <span class="ban">／ 本番デプロイ・apply は人間が実行</span></dd>
             </dl>
           </div>
         </div>
@@ -364,7 +364,7 @@
           <button class="copybtn" type="button" onclick="copyText('c-incep',this)">コピー</button><span id="c-incep" hidden>/aidlc-inception </span></div>
         <div class="cmd"><div><code>/aidlc-construction &lt;Unit&gt;</code><span class="desc">ドメイン設計 → 論理設計＋ADR → コード＋テスト</span></div>
           <button class="copybtn" type="button" onclick="copyText('c-constr',this)">コピー</button><span id="c-constr" hidden>/aidlc-construction </span></div>
-        <div class="cmd"><div><code>/aidlc-operation</code><span class="desc">デプロイ・監視の設計（本番デプロイはしない設計スタブ）</span></div>
+        <div class="cmd"><div><code>/aidlc-operation</code><span class="desc">Deployment Units・IaC・テスト・監視・Runbook を生成（本番デプロイは人間）</span></div>
           <button class="copybtn" type="button" onclick="copyText('c-op',this)">コピー</button><span id="c-op" hidden>/aidlc-operation</span></div>
         <div class="cmd"><div><code>/aidlc-status</code><span class="desc">進捗と次の一手を確認（読み取りのみ）</span></div>
           <button class="copybtn" type="button" onclick="copyText('c-st',this)">コピー</button><span id="c-st" hidden>/aidlc-status</span></div>
@@ -375,6 +375,7 @@
 ├─ requirements/     <span style="color:var(--dim)"># 要件・NFR・リスク・PRFAQ</span>
 ├─ story-artifacts/  <span style="color:var(--dim)"># User Stories・Unit 定義</span>
 ├─ design-artifacts/ <span style="color:var(--dim)"># ドメイン設計・論理設計・ADR</span>
+├─ operations/       <span style="color:var(--dim)"># Deployment Units・IaC記録・監視・Runbook</span>
 └─ prompts.md        <span style="color:var(--dim)"># 実行プロンプト履歴</span></div>
     </section>
 
@@ -391,11 +392,11 @@
           <div class="pcol"><span class="pno">LV-2</span><div class="pname">AI 駆動（AI-DLC）</div><div class="pritual">AI-DRIVEN — 現在地</div></div>
           <div class="pbody"><dl class="io">
             <dt>特徴</dt><dd>AI が計画・質問・実装を主導し、人間は承認・監督に集中する。</dd>
-            <dt>到達点</dt><dd>本ツールキットは Inception＋Construction を実装、Operation は設計スタブ。</dd></dl></div>
+            <dt>到達点</dt><dd>本ツールキットは Inception・Construction・Operation の3フェーズをコマンド化（Operation は生成まで・本番デプロイは人間）。</dd></dl></div>
         </div>
         <div class="phase">
           <div class="pcol"><span class="pno">LV-3</span><div class="pname">自律度の拡大</div><div class="pritual">OUTLOOK</div></div>
-          <div class="pbody"><dl class="io"><dt>展望</dt><dd>Operation のコマンド化、<code style="font-family:var(--mono)">/aidlc-status</code> の高度化、実案件での Bolt 運用。承認ゲートは保ったまま自律範囲を広げる。</dd></dl></div>
+          <div class="pbody"><dl class="io"><dt>展望</dt><dd>実案件での Bolt 運用、<code style="font-family:var(--mono)">/aidlc-status</code> の高度化、観測からの改善提案。承認ゲートは保ったまま自律範囲を広げる。</dd></dl></div>
         </div>
       </div>
       <p class="sec-note" style="margin-top:var(--s4)"><b style="color:var(--ink)">示唆</b> ―― 速度は「承認ゲートを外すこと」ではなく「反復（Bolt）を短くすること」で得る。読み・調査は並行してよいが、判断は人間に集約し分散させない。</p>
